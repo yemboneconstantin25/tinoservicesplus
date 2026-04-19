@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TINO Services Plus – Dépôts & Retraits 1xBet · MelBet · BetWinner</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green: #00e676;
+    --green-dark: #00c060;
+    --gold: #f5c842;
+    --gold-dark: #c8930a;
+    --navy: #020d1c;
+    --navy-2: #04152e;
+    --navy-3: #0a1f3d;
+    --card: #071828cc;
+    --text: #e8f0fe;
+    --muted: #6a90b4;
+    --red: #e63946;
+    --blue-d: #1a237e;
+    --green-d: #1b5e20;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ======= SCROLLBAR ======= */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 3px; }
+
+  /* ======= NOISE OVERLAY ======= */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ======= PITCH LINES BG ======= */
+  .pitch-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .pitch-bg svg { width: 100%; height: 100%; opacity: 0.06; }
+
+  /* ======= NAVBAR ======= */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 72px;
+    background: rgba(2, 13, 28, 0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(0,230,118,0.15);
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 42px; height: 42px;
+    background: var(--green);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    box-shadow: 0 0 16px rgba(0,230,118,0.5);
+  }
+  .nav-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: white;
+    line-height: 1;
+  }
+  .nav-logo-text span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green);
+    color: var(--navy);
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 0 20px rgba(0,230,118,0.3);
+  }
+  .nav-cta:hover { background: white; transform: translateY(-1px); }
+
+  /* ======= HERO ======= */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 5% 80px;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .hero-glow-1 {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,230,118,0.12) 0%, transparent 70%);
+    top: -100px; left: -100px;
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+  }
+  .hero-glow-2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(245,200,66,0.08) 0%, transparent 70%);
+    bottom: -50px; right: -50px;
+    pointer-events: none;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,230,118,0.1);
+    border: 1px solid rgba(0,230,118,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--green);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 9vw, 100px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+  .hero-title .line-green { color: var(--green); text-shadow: 0 0 40px rgba(0,230,118,0.5); }
+  .hero-title .line-gold { color: var(--gold); }
+  .hero-desc {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+  .hero-desc strong { color: white; font-weight: 600; }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green);
+    color: var(--navy);
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 8px 32px rgba(0,230,118,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(0,230,118,0.45); background: #00ff88; }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: white;
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+
+  /* Hero right visual */
+  .hero-visual {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 48px;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+  .stat-card {
+    background: rgba(7,24,40,0.8);
+    border: 1px solid rgba(0,230,118,0.15);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--green);
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(0,230,118,0.4);
+  }
+  .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 1px; margin-top: 4px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ======= PLATFORMS BAR ======= */
+  .platforms-bar {
+    position: relative;
+    z-index: 1;
+    padding: 0 5%;
+    margin-bottom: 80px;
+  }
+  .platforms-inner {
+    background: rgba(7,24,40,0.9);
+    border: 1px solid rgba(0,230,118,0.12);
+    border-radius: 20px;
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .platforms-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .platforms-list { display: flex; gap: 16px; flex-wrap: wrap; }
+  .platform-badge {
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .platform-badge:hover { transform: translateY(-3px) scale(1.05); }
+  .pb-1xbet { background: #c8000a; color: white; box-shadow: 0 4px 20px rgba(200,0,10,0.4); }
+  .pb-melbet { background: #1a237e; color: white; box-shadow: 0 4px 20px rgba(26,35,126,0.4); }
+  .pb-betwinner { background: #1b5e20; color: white; box-shadow: 0 4px 20px rgba(27,94,32,0.4); }
+
+  /* ======= SECTION COMMONS ======= */
+  section { position: relative; z-index: 1; padding: 80px 5%; }
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 5vw, 60px);
+    letter-spacing: 2px;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  .section-title span { color: var(--green); }
+  .section-title .gold { color: var(--gold); }
+  .section-sub { color: var(--muted); font-size: 16px; max-width: 520px; line-height: 1.7; margin-bottom: 56px; }
+
+  /* ======= SERVICES SECTION ======= */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .service-card {
+    background: rgba(7,24,40,0.85);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,230,118,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover { transform: translateY(-6px); border-color: rgba(0,230,118,0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+  .icon-green { background: rgba(0,230,118,0.15); box-shadow: 0 0 20px rgba(0,230,118,0.2); }
+  .icon-gold { background: rgba(245,200,66,0.15); box-shadow: 0 0 20px rgba(245,200,66,0.2); }
+  .icon-red { background: rgba(230,57,70,0.15); box-shadow: 0 0 20px rgba(230,57,70,0.2); }
+  .icon-blue { background: rgba(92,107,192,0.15); box-shadow: 0 0 20px rgba(92,107,192,0.2); }
+  .service-title { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+  .service-desc { color: var(--muted); font-size: 14px; line-height: 1.65; }
+  .service-tag {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: rgba(0,230,118,0.1);
+    color: var(--green);
+    border: 1px solid rgba(0,230,118,0.2);
+  }
+
+  /* ======= HOW IT WORKS ======= */
+  #how { background: linear-gradient(180deg, transparent 0%, rgba(0,230,118,0.03) 50%, transparent 100%); }
+  .steps { display: flex; flex-direction: column; gap: 0; max-width: 720px; margin: 0 auto; }
+  .step {
+    display: flex;
+    gap: 28px;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+    transition: all 0.3s;
+  }
+  .step:last-child { border-bottom: none; }
+  .step:hover .step-num { background: var(--green); color: var(--navy); box-shadow: 0 0 30px rgba(0,230,118,0.5); }
+  .step-num {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: rgba(0,230,118,0.1);
+    border: 1.5px solid rgba(0,230,118,0.3);
+    color: var(--green);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+  .step-body h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .step-body p { color: var(--muted); font-size: 15px; line-height: 1.65; }
+  .step-arrow {
+    position: absolute;
+    left: 26px; bottom: -1px;
+    width: 1px; height: 100%;
+    background: linear-gradient(to bottom, rgba(0,230,118,0.3), transparent);
+  }
+
+  /* ======= PAYMENT METHODS ======= */
+  .pay-grid {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+  .pay-card {
+    background: rgba(7,24,40,0.8);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 24px 32px;
+    text-align: center;
+    min-width: 160px;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .pay-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+  .pay-emoji { font-size: 36px; display: block; margin-bottom: 10px; }
+  .pay-name { font-weight: 700; font-size: 15px; }
+  .pay-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* ======= TESTIMONIALS ======= */
+  #temoignages { background: linear-gradient(180deg, transparent 0%, rgba(245,200,66,0.02) 50%, transparent 100%); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .testi-card {
+    background: rgba(7,24,40,0.8);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 28px;
+    transition: all 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(245,200,66,0.25); transform: translateY(-4px); }
+  .testi-stars { color: var(--gold); font-size: 16px; margin-bottom: 16px; letter-spacing: 3px; }
+  .testi-text { color: #b0c8e0; font-size: 15px; line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .av-green { background: linear-gradient(135deg, var(--green-dark), var(--green)); color: var(--navy); }
+  .av-gold { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: var(--navy); }
+  .av-red { background: linear-gradient(135deg, #b71c1c, var(--red)); color: white; }
+  .testi-name { font-weight: 700; font-size: 15px; }
+  .testi-loc { font-size: 12px; color: var(--muted); }
+
+  /* ======= CONTACT / CTA ======= */
+  #contact {
+    background: linear-gradient(135deg, rgba(0,230,118,0.05) 0%, rgba(245,200,66,0.03) 100%);
+    border-top: 1px solid rgba(0,230,118,0.1);
+  }
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .contact-info h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    letter-spacing: 2px;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .contact-info h2 span { color: var(--green); }
+  .contact-info p { color: var(--muted); font-size: 16px; line-height: 1.7; margin-bottom: 36px; }
+  .contact-methods { display: flex; flex-direction: column; gap: 14px; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(7,24,40,0.8);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 16px 20px;
+    transition: all 0.3s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .contact-item:hover { border-color: var(--green); transform: translateX(6px); }
+  .contact-item-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .ci-whatsapp { background: rgba(37,211,102,0.15); }
+  .ci-phone { background: rgba(0,230,118,0.15); }
+  .ci-hours { background: rgba(245,200,66,0.15); }
+  .contact-item-text { flex: 1; }
+  .contact-item-label { font-size: 12px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .contact-item-value { font-weight: 700; font-size: 16px; margin-top: 2px; }
+  .contact-item-value.green { color: var(--green); }
+  .contact-item-value.gold { color: var(--gold); }
+
+  /* Big CTA card -->*/
+  .cta-card {
+    background: rgba(7,24,40,0.9);
+    border: 1px solid rgba(0,230,118,0.2);
+    border-radius: 24px;
+    padding: 48px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 200px;
+    background: radial-gradient(ellipse, rgba(0,230,118,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-icon { font-size: 64px; margin-bottom: 20px; display: block; }
+  .cta-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .cta-card p { color: var(--muted); font-size: 15px; line-height: 1.6; margin-bottom: 32px; }
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #25d366;
+    color: white;
+    padding: 18px 40px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 18px;
+    text-decoration: none;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+    transition: all 0.2s;
+    width: 100%;
+    justify-content: center;
+  }
+  .btn-whatsapp:hover { background: #1ebe58; transform: translateY(-3px); box-shadow: 0 16px 48px rgba(37,211,102,0.5); }
+  .cta-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-top: 20px;
+    display: block;
+    text-shadow: 0 0 20px rgba(245,200,66,0.3);
+  }
+  .cta-available {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .cta-available::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  /* ======= FOOTER ======= */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: rgba(2,8,18,0.95);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 40px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy { color: var(--muted); font-size: 13px; text-align: center; }
+  .footer-bar {
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--gold), var(--green));
+    position: absolute;
+    top: 0; left: 0;
+  }
+
+  /* ======= FLOATING WA BUTTON ======= */
+  .wa-float {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    width: 62px; height: 62px;
+    background: #25d366;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    text-decoration: none;
+    box-shadow: 0 6px 28px rgba(37,211,102,0.55);
+    z-index: 2000;
+    transition: all 0.25s;
+    animation: bounce 3s ease-in-out infinite;
+  }
+  .wa-float:hover { transform: scale(1.12); box-shadow: 0 10px 40px rgba(37,211,102,0.7); }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ======= RESPONSIVE ======= */
+  @media (max-width: 768px) {
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 4% 60px; }
+    .hero-visual { display: none; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    section { padding: 60px 4%; }
+    .contact-wrapper { grid-template-columns: 1fr; gap: 40px; }
+    .platforms-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Pitch Background -->
+<div class="pitch-bg">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1440" height="900" fill="none" stroke="#00e676" stroke-width="2"/>
+    <line x1="720" y1="0" x2="720" y2="900" stroke="#00e676" stroke-width="1.5"/>
+    <line x1="0" y1="450" x2="1440" y2="450" stroke="#00e676" stroke-width="1.5"/>
+    <circle cx="720" cy="450" r="150" fill="none" stroke="#00e676" stroke-width="1.5"/>
+    <circle cx="720" cy="450" r="8" fill="#00e676"/>
+    <rect x="60" y="290" width="240" height="320" fill="none" stroke="#00e676" stroke-width="1.5"/>
+    <rect x="60" y="370" width="100" height="160" fill="none" stroke="#00e676" stroke-width="1.5"/>
+    <rect x="1140" y="290" width="240" height="320" fill="none" stroke="#00e676" stroke-width="1.5"/>
+    <rect x="1300" y="370" width="100" height="160" fill="none" stroke="#00e676" stroke-width="1.5"/>
+    <circle cx="60" cy="0" r="100" fill="none" stroke="#00e676" stroke-width="1.5"/>
+    <circle cx="1440" cy="0" r="100" fill="none" stroke="#00e676" stroke-width="1.5"/>
+    <circle cx="60" cy="900" r="100" fill="none" stroke="#00e676" stroke-width="1.5"/>
+    <circle cx="1440" cy="900" r="100" fill="none" stroke="#00e676" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<!-- Navbar -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">TINO <span>+</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">Comment ça marche</a></li>
+    <li><a href="#temoignages">Avis</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/22669235342" class="nav-cta" target="_blank">📲 WhatsApp</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⚡ Service disponible 7j/7</div>
+    <h1 class="hero-title">
+      <span class="line-green">DÉPÔTS</span><br>
+      &amp; <span class="line-gold">RETRAITS</span><br>
+      EXPRESS
+    </h1>
+    <p class="hero-desc">
+      Alimentez votre compte <strong>1xBet, MelBet ou BetWinner</strong> en quelques minutes via <strong>Mobile Money</strong>. Rapide, sécurisé, disponible partout.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/22669235342" class="btn-primary" target="_blank">
+        💬 Nous contacter
+      </a>
+      <a href="#services" class="btn-secondary">
+        Voir nos services →
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">5<span style="font-size:24px;color:var(--muted)">min</span></div>
+        <div class="stat-label">Temps de traitement</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">7<span style="font-size:24px;color:var(--muted)">/7</span></div>
+        <div class="stat-label">Jours disponibles</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--gold)">3</div>
+        <div class="stat-label">Plateformes supportées</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100<span style="font-size:24px;color:var(--muted)">%</span></div>
+        <div class="stat-label">Sécurisé & fiable</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS BAR -->
+<div class="platforms-bar">
+  <div class="platforms-inner">
+    <div class="platforms-label">Plateformes</div>
+    <div class="platforms-list">
+      <div class="platform-badge pb-1xbet">1xBET</div>
+      <div class="platform-badge pb-melbet">MelBet</div>
+      <div class="platform-badge pb-betwinner">BetWinner</div>
+    </div>
+    <div style="color:var(--muted);font-size:14px;">MTN · Orange · Wave · Cash</div>
+    <a href="https://wa.me/22669235342" class="btn-primary" target="_blank" style="padding:12px 24px;font-size:14px;">Démarrer maintenant →</a>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">Ce que nous offrons</div>
+  <h2 class="section-title">Nos <span>Services</span></h2>
+  <p class="section-sub">Tout ce dont vous avez besoin pour parier sans complications. Rapide, simple, accessible.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon icon-green">⬇️</div>
+      <h3 class="service-title">Dépôts Rapides</h3>
+      <p class="service-desc">Créditez votre compte de pari en quelques minutes. Envoyez-nous le montant via Mobile Money et c'est fait.</p>
+      <span class="service-tag">⚡ Moins de 5 min</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-gold">⬆️</div>
+      <h3 class="service-title">Retraits Express</h3>
+      <p class="service-desc">Récupérez vos gains instantanément sur votre Mobile Money. Pas d'attente, pas de complications.</p>
+      <span class="service-tag" style="background:rgba(245,200,66,0.1);color:var(--gold);border-color:rgba(245,200,66,0.2);">💰 Gains immédiats</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-blue">📋</div>
+      <h3 class="service-title">Création de Compte</h3>
+      <p class="service-desc">Pas encore inscrit sur 1xBet, MelBet ou BetWinner ? On vous guide et crée votre compte gratuitement.</p>
+      <span class="service-tag" style="background:rgba(92,107,192,0.1);color:#7986cb;border-color:rgba(92,107,192,0.2);">🆓 Gratuit</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-red">📱</div>
+      <h3 class="service-title">Mobile Money</h3>
+      <p class="service-desc">Compatibles avec MTN Money, Orange Money et Wave. Payez et recevez directement sur votre téléphone.</p>
+      <span class="service-tag" style="background:rgba(230,57,70,0.1);color:#ef5350;border-color:rgba(230,57,70,0.2);">📲 Tous réseaux</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-green">🔒</div>
+      <h3 class="service-title">Service Sécurisé</h3>
+      <p class="service-desc">Chaque transaction est effectuée avec soin. Votre argent est entre de bonnes mains, à chaque fois.</p>
+      <span class="service-tag">✅ 100% Fiable</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-gold">🏆</div>
+      <h3 class="service-title">Assistance VIP</h3>
+      <p class="service-desc">Un problème sur votre compte ? Notre équipe vous assiste par WhatsApp du matin au soir, 7 jours/7.</p>
+      <span class="service-tag" style="background:rgba(245,200,66,0.1);color:var(--gold);border-color:rgba(245,200,66,0.2);">🕐 7h–23h</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div style="text-align:center;margin-bottom:56px;">
+    <div class="section-label" style="justify-content:center;display:flex;">Processus</div>
+    <h2 class="section-title" style="text-align:center;">Comment ça <span>marche</span> ?</h2>
+    <p class="section-sub" style="margin:0 auto;text-align:center;">En 4 étapes simples, votre compte est crédité et vous êtes prêt à jouer.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <h3>Contactez-nous sur WhatsApp</h3>
+        <p>Envoyez-nous un message sur <strong style="color:var(--green)">+226 69 23 53 42</strong>. Indiquez la plateforme souhaitée (1xBet, MelBet ou BetWinner) et le montant désiré.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <h3>Effectuez le paiement Mobile Money</h3>
+        <p>Envoyez le montant via MTN Money, Orange Money ou Wave sur le numéro que nous vous communiquons. Simple et sécurisé.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <h3>Confirmation de votre transaction</h3>
+        <p>Partagez-nous la capture d'écran de votre paiement. Nous vérifions la transaction et procédons immédiatement au dépôt.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <h3>Votre compte est crédité ⚡</h3>
+        <p>En moins de 5 minutes, votre compte de pari est alimenté. Vous recevez une confirmation et vous pouvez commencer à parier !</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment methods -->
+  <div style="margin-top:64px;text-align:center;">
+    <p class="section-label" style="justify-content:center;display:flex;">Méthodes de paiement</p>
+    <div class="pay-grid" style="justify-content:center;">
+      <div class="pay-card">
+        <span class="pay-emoji">🟡</span>
+        <div class="pay-name">MTN Money</div>
+        <div class="pay-sub">Disponible</div>
+      </div>
+      <div class="pay-card">
+        <span class="pay-emoji">🟠</span>
+        <div class="pay-name">Orange Money</div>
+        <div class="pay-sub">Disponible</div>
+      </div>
+      <div class="pay-card">
+        <span class="pay-emoji">🔵</span>
+        <div class="pay-name">Wave</div>
+        <div class="pay-sub">Disponible</div>
+      </div>
+      <div class="pay-card">
+        <span class="pay-emoji">💵</span>
+        <div class="pay-name">Cash</div>
+        <div class="pay-sub">Sur rendez-vous</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="temoignages">
+  <div class="section-label">Ce qu'ils disent</div>
+  <h2 class="section-title">Avis <span>clients</span></h2>
+  <p class="section-sub">Des centaines de parieurs nous font confiance chaque jour pour leurs transactions.</p>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Service ultra rapide ! J'ai envoyé ma demande et en moins de 3 minutes mon compte 1xBet était crédité. Je recommande à 100% !"</p>
+      <div class="testi-author">
+        <div class="testi-avatar av-green">K</div>
+        <div>
+          <div class="testi-name">Kofi A.</div>
+          <div class="testi-loc">Client 1xBet · Ouagadougou</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"J'avais peur au début mais TINO Services Plus m'a bien guidé pour créer mon compte BetWinner et faire mon premier dépôt. Merci !"</p>
+      <div class="testi-author">
+        <div class="testi-avatar av-gold">M</div>
+        <div>
+          <div class="testi-name">Moussa B.</div>
+          <div class="testi-loc">Client BetWinner</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Le retrait de mes gains sur MelBet s'est fait sans problème en quelques minutes. Disponibles même le week-end. Top service !"</p>
+      <div class="testi-author">
+        <div class="testi-avatar av-red">A</div>
+        <div>
+          <div class="testi-name">Aminata S.</div>
+          <div class="testi-loc">Cliente MelBet</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <div class="section-label">Nous joindre</div>
+      <h2>Prêt à <span>jouer</span> ?<br>Contactez-nous !</h2>
+      <p>Notre équipe est disponible tous les jours pour traiter vos dépôts et retraits rapidement. Un seul message suffit !</p>
+      <div class="contact-methods">
+        <a href="https://wa.me/22669235342" class="contact-item" target="_blank">
+          <div class="contact-item-icon ci-whatsapp">💬</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">WhatsApp</div>
+            <div class="contact-item-value green">+226 69 23 53 42</div>
+          </div>
+          <span style="color:var(--green);">→</span>
+        </a>
+        <a href="tel:+22669235342" class="contact-item">
+          <div class="contact-item-icon ci-phone">📞</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Appel direct</div>
+            <div class="contact-item-value">+226 69 23 53 42</div>
+          </div>
+          <span style="color:var(--green);">→</span>
+        </a>
+        <div class="contact-item" style="cursor:default;">
+          <div class="contact-item-icon ci-hours">🕐</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Horaires</div>
+            <div class="contact-item-value gold">7h00 – 23h00 · 7j/7</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <span class="cta-icon">⚡</span>
+      <h3>DÉMARREZ EN 5 MINUTES</h3>
+      <p>Envoyez-nous un message maintenant. Nous traitons votre demande immédiatement et votre compte est crédité en un temps record.</p>
+      <a href="https://wa.me/22669235342?text=Bonjour%20TINO%20Services%20Plus%2C%20je%20souhaite%20faire%20un%20d%C3%A9p%C3%B4t" class="btn-whatsapp" target="_blank">
+        💬 Écrire sur WhatsApp
+      </a>
+      <span class="cta-number">+226 69 23 53 42</span>
+      <div class="cta-available">En ligne maintenant · Réponse rapide</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bar"></div>
+  <div class="footer-logo">TINO <span>SERVICES PLUS</span></div>
+  <div class="footer-copy">© 2024 TINO Services Plus · Dépôts & Retraits 1xBet · MelBet · BetWinner<br>Service Mobile Money · Disponible 7j/7</div>
+  <div style="color:var(--muted);font-size:13px;">⚡ Rapide · 🔒 Fiable · 📲 Disponible</div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/22669235342" class="wa-float" target="_blank" title="Contactez-nous sur WhatsApp">💬</a>
+
+<script>
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .testi-card, .step, .pay-card, .stat-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(28px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // Stagger cards
+  document.querySelectorAll('.services-grid .service-card, .testi-grid .testi-card, .pay-grid .pay-card').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.08}s`;
+  });
+</script>
+</body>
+</html>
